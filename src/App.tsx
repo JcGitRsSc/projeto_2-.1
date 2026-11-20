@@ -1,16 +1,12 @@
-import {BrowserRouter as Router, Routes, Route} from "react-router-dom";
-import './App.css';
-import Autor from "./pages/autor/Autor";
+import { Navigate, Route, Routes } from 'react-router-dom'
+import Lanches from './pages/Lanches'
 
-const App = () => {
+export default function App() {
   return (
-      <Router>
-        <Routes>
-          <Route path="/" element={<Autor />} />
-        </Routes>
-      </Router>   
+    <Routes>
+      <Route path="/" element={<Navigate to="/lanches" replace />} />
+      <Route path="/lanches" element={<Lanches />} />
+      <Route path="*" element={<Navigate to="/lanches" replace />} />
+    </Routes>
   )
 }
-
-export default App;
-
