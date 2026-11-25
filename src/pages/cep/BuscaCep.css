@@ -1,0 +1,246 @@
+.cep-page {
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #16181d;
+  color: #f4f4f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.cep-container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cep-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.cep-brand {
+  font-size: 2.4rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.8px;
+  color: #ffffff;
+  margin: 0 0 6px;
+}
+
+.cep-brand span {
+  color: #ff5500;
+}
+
+.cep-header p {
+  font-size: 0.95rem;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+/* Card Principal */
+.cep-card {
+  width: 100%;
+  background-color: #1e2128;
+  border: 1px solid #2e323b;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+.cep-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.cep-icon-pin {
+  color: #ff5500;
+  flex-shrink: 0;
+}
+
+.cep-card-title h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Formulário de busca */
+.cep-search-form {
+  display: flex;
+  gap: 10px;
+}
+
+.cep-search-form input {
+  flex: 1;
+  height: 46px;
+  padding: 0 14px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  background-color: #121417;
+  border: 1px solid #3f4451;
+  border-radius: 8px;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.cep-search-form input:focus {
+  border-color: #ff5500;
+}
+
+.cep-search-form button {
+  height: 46px;
+  padding: 0 18px;
+  background-color: #ff5500;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cep-search-form button:hover:not(:disabled) {
+  background-color: #e04b00;
+}
+
+.cep-search-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.cep-helper-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #a1a1aa;
+  text-decoration: underline;
+}
+
+.cep-helper-link:hover {
+  color: #ff5500;
+}
+
+/* Caixa de Erro */
+.cep-error-box {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: rgba(239, 68, 68, 0.14);
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+/* Caixa de Resultado da API */
+.cep-result-box {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #121417;
+  border: 1px solid #2e323b;
+  border-radius: 10px;
+}
+
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.result-info p {
+  margin: 5px 0;
+  font-size: 0.92rem;
+  color: #e4e4e7;
+}
+
+.result-info strong {
+  color: #a1a1aa;
+  font-weight: 600;
+}
+
+.result-extra-fields {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.result-extra-fields input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 0.88rem;
+  background-color: #1e2128;
+  border: 1px solid #3f4451;
+  border-radius: 6px;
+  color: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.result-extra-fields input:focus {
+  border-color: #ff5500;
+}
+
+.cep-confirm-btn {
+  width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  background-color: #22c55e;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cep-confirm-btn:hover {
+  background-color: #16a34a;
+}
+
+/* Botão Voltar */
+.cep-back-btn {
+  width: 100%;
+  height: 40px;
+  margin-top: 18px;
+  background-color: transparent;
+  color: #a1a1aa;
+  border: 1px solid #2e323b;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.cep-back-btn:hover {
+  border-color: #ff5500;
+  color: #ffffff;
+}

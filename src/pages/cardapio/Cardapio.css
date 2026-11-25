@@ -1,0 +1,413 @@
+/* Variáveis de Tema (Paleta Dark + Laranja Brasa) */
+:root {
+  --bg-header: #121417;
+  --bg-input: #ffffff;
+  --text-light: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-dark: #18181b;
+  --primary-orange: #ff5500;
+  --primary-orange-hover: #e04b00;
+  --pill-purple-bg: #f3e8ff;
+  --pill-purple-text: #4c1d95;
+  --pill-red-bg: #991b1b;
+  --border-subtle: #2e323b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.lancheria-header {
+  background-color: var(--bg-header);
+  color: var(--text-light);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  width: 100%;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ================= LINHA SUPERIOR ================= */
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Logo */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 1.65rem;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.logo-text {
+  color: #ffffff;
+  text-shadow: 2px 2px 0px #000;
+}
+
+.logo-accent {
+  color: var(--primary-orange);
+  margin-left: 2px;
+}
+
+.logo-arrows {
+  color: var(--primary-orange);
+  font-size: 1.8rem;
+  margin-left: 2px;
+  line-height: 1;
+}
+
+/* Localização */
+.delivery-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.delivery-location:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.icon-location {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.location-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.location-label {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.location-value {
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
+/* Barra de Busca */
+.search-bar {
+  flex: 1;
+  max-width: 580px;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-input);
+  border-radius: 4px;
+  height: 40px;
+  position: relative;
+  padding-left: 14px;
+}
+
+.search-bar input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  padding-right: 45px;
+}
+
+.search-bar input::placeholder {
+  color: #9ca3af;
+}
+
+/* Botão >> estilizado saindo da barra */
+.search-submit-btn {
+  position: absolute;
+  right: -8px;
+  background-color: var(--primary-orange);
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  border-radius: 10px;
+  width: 46px;
+  height: 36px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background-color 0.2s;
+}
+
+.search-submit-btn:hover {
+  background-color: var(--primary-orange-hover);
+  transform: scale(1.05);
+}
+
+/* Conta do Usuário */
+.user-account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.user-links {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+.user-links a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.user-links a:hover {
+  color: var(--primary-orange);
+}
+
+/* Ações Rápidas (Ícones) */
+.quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.action-btn:hover {
+  color: var(--primary-orange);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: var(--primary-orange);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= LINHA INFERIOR ================= */
+.header-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-links-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Botão Cardápio com borda */
+.nav-btn-cardapio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid #4b5563;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 7px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.nav-btn-cardapio:hover {
+  border-color: var(--primary-orange);
+  background-color: rgba(255, 85, 0, 0.1);
+}
+
+/* Pílulas de Destaque (Cupons / Mais Pedidos) */
+.nav-pill {
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+
+.nav-pill:hover {
+  opacity: 0.9;
+}
+
+.pill-cupons {
+  background-color: var(--pill-purple-bg);
+  color: var(--pill-purple-text);
+}
+
+.pill-pedidos {
+  background-color: var(--pill-red-bg);
+  color: #ffffff;
+}
+
+/* Links Comuns */
+.nav-link {
+  color: #e4e4e7;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--primary-orange);
+}
+
+/* Banner Pílula Direita (Monte seu Lanche) */
+.custom-burger-banner {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 3px 3px 3px 10px;
+  gap: 10px;
+  height: 36px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.custom-burger-banner:hover {
+  transform: translateY(-1px);
+}
+
+.banner-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary-orange);
+  font-weight: 900;
+  font-size: 0.7rem;
+  letter-spacing: -0.3px;
+  border-right: 1px solid #e5e7eb;
+  padding-right: 8px;
+}
+
+.banner-text {
+  font-size: 0.78rem;
+  color: #3f3f46;
+}
+
+.banner-text strong {
+  color: var(--primary-orange);
+  font-weight: 800;
+}
+
+.banner-arrow {
+  background-color: var(--primary-orange);
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= RESPONSIVIDADE ================= */
+@media (max-width: 1180px) {
+  .custom-burger-banner {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .delivery-location,
+  .user-links {
+    display: none;
+  }
+
+  .header-bottom {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .nav-links-group {
+    flex-wrap: nowrap;
+  }
+}
+body {
+  background-color: #16181d;
+  color: #f4f4f5;
+  margin: 0;
+}
+
+.products-display {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 36px 20px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+}

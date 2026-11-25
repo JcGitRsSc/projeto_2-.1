@@ -1,67 +1,180 @@
-/* Contêiner que coloca a imagem à esquerda e o formulário à direita */
+/* Fundo geral da página ocupando 100% da tela e centralizando o card */
+body:has(.login-container),
+#root:has(.login-container) {
+  min-height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  background-color: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card principal de Login centralizado */
 .login-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 20px;
-    height: 25px; /* Ajusta o tamanho da barra de navegação */
+  width: 100%;
+  max-width: 420px;
+  height: auto; /* Remove os 25px antigos */
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 32px 28px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-sizing: border-box;
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
 }
 
-/* Estilizando o formulário */
-.LoginForm {
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-}
-
-/* Estilizando o formulário para que os inputs e o botão fiquem em linha */
-.login-form-inline {
-    display: flex;
-    align-items: center;
-}
-
-.login-form-inline input {
-    margin-right: 10px;
-    padding: 5px;
-    font-size: 1rem;
-    border: 1px solid #7e7878;
-    border-radius: 4px;
-}
-
-.submit-button {
-    padding: 5px 10px;
-    font-size: 1rem;
-    background-color: #24394f;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
-}
-
-.submit-button:hover {
-    background-color: #37577a;
-}
-
-/* Estilizando a imagem */
+/* Container da imagem / Avatar */
 .image-container {
-    flex: 1;
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
-    padding-left: 0px;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
 }
 
 .image-container img {
-    transform: scale(0.1);
-    border-radius: 50%;
-    border: 2px solid #ccc;
+  transform: none; /* Remove o scale(0.1) que deixava a foto minúscula */
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ff5500;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
-/* Estilizando o título */
+/* Título da Lancheria */
 .spacer {
-    flex: 1;
-    text-align: left;
-    font-size: 1.0rem;
-    font-weight: bold;
+  flex: none;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.spacer h3 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #121417;
+  letter-spacing: -0.5px;
+}
+
+/* Área do Formulário */
+.LoginForm {
+  flex: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Inputs e Botão empilhados em coluna (estilo card Facebook) */
+.login-form-inline {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.login-form-inline input {
+  width: 100%;
+  height: 48px;
+  margin-right: 0;
+  padding: 12px 16px;
+  font-size: 1rem;
+  background-color: #f5f6f7;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  color: #1d2129;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form-inline input::placeholder {
+  color: #8a8d91;
+}
+
+.login-form-inline input:focus {
+  background-color: #ffffff;
+  border-color: #ff5500;
+  box-shadow: 0 0 0 2px rgba(255, 85, 0, 0.2);
+}
+
+/* Botão Entrar (Laranja Brasa) */
+.submit-button {
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+  padding: 0 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background-color: #ff5500;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.submit-button:hover {
+  background-color: #e04b00;
+}
+
+.submit-button:active {
+  transform: scale(0.99);
+}
+
+/* Links extras opcionais (Criar conta / Voltar ao Cardápio) */
+.login-extra-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #dadde1;
+}
+
+.btn-go-register {
+  width: 100%;
+  height: 42px;
+  background-color: #42b72a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-go-register:hover {
+  background-color: #36a420;
+}
+
+.btn-back-cardapio {
+  width: 100%;
+  height: 38px;
+  background-color: #f0f2f5;
+  color: #4b4f56;
+  border: 1px solid #ccd0d5;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-back-cardapio:hover {
+  background-color: #e4e6eb;
+  color: #1c1e21;
 }

@@ -1,8 +1,8 @@
-import type { Lanche } from '../../../../types/lanche'
+import type { Lanches } from '../../interfaces/LacheProps'
 import './LancheCard.css'
 
 interface LancheCardProps {
-  lanche: Lanche
+  lanche: Lanches
 }
 
 const formatarValor = (valor: number) =>
