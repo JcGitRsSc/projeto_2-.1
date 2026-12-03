@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { NavbarLancheria } from '../cardapio/Cardapio';
-import { bebidas, type Bebida } from '../../services/bebidasData';
+import { bebidas, type Bebida } from '../../data/bebidasData';
 import { adicionarAoCarrinho } from '../../services/carrinhoService';
 
 const Bebidas: React.FC = () => {
@@ -15,20 +15,19 @@ const Bebidas: React.FC = () => {
   const handlePedirBebida = (bebida: Bebida) => {
     const usuarioSalvo = sessionStorage.getItem('usuario_cadastrado');
     if (!usuarioSalvo) {
-      alert('Para adicionar bebidas ao pedido, faça seu cadastro primeiro!');
       navigate('/cadastro');
       return;
     }
 
     adicionarAoCarrinho({
-      produtoId: bebida.id,
+      produtoId: bebida.id + 1000,
       nome: `${bebida.nome} (${bebida.volume})`,
       imagem: bebida.imagem,
       precoUnitario: bebida.valor,
       observacoes: 'Bebida gelada',
     });
 
-    alert(`${bebida.nome} (${bebida.volume}) adicionada ao carrinho!`);
+    navigate('/carrinho');
   };
 
   return (

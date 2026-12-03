@@ -1,5 +1,5 @@
-import { lanches } from '../pages/lanche/lanches';
-import { bebidas } from './bebidasData';
+import { lanches } from '../data/lanches';
+import { bebidas } from '../data/bebidasData';
 import type { PromocaoRegistro, PromocaoCompleta } from '../interfaces/PromocaoProps';
 
 interface PromocaoEstendida extends PromocaoRegistro {

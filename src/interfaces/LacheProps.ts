@@ -1,6 +1,7 @@
 export interface LancheProps {
-    name: string;
-    price: number;
-    description: string;
-    imageUrl: string;
+  id: number;
+  nome: string;
+  descricao: string;
+  valor: number;
+  imagem: string;
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   MapPin,
   User,
@@ -9,7 +9,8 @@ import {
   Flame,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { lanches } from '../lanche/lanches';
+import { lanches } from '../../data/lanches';
+import { obterCarrinho, adicionarAoCarrinho } from '../../services/carrinhoService';
 import './Cardapio.css';
 
 interface NavbarProps {
@@ -20,19 +21,23 @@ interface NavbarProps {
 export const NavbarLancheria: React.FC<NavbarProps> = ({
   searchTerm = '',
   onSearchChange,
-  
 }) => {
   const [localSearch, setLocalSearch] = useState(searchTerm);
-  const [cartCount] = useState(() => {
-    const pedidos = JSON.parse(sessionStorage.getItem('carrinho_pedidos') || '[]');
-    return pedidos.length;
-  });
+  const [cartCount, setCartCount] = useState(() =>
+    obterCarrinho().reduce((acc, item) => acc + item.quantidade, 0)
+  );
   const navigate = useNavigate();
 
-  const [cep] = useState(
-    () => sessionStorage.getItem('endereco_entrega_menu') || 'Digite seu CEP'
-  );
+  useEffect(() => {
+    const atualizarBadge = () => {
+      const total = obterCarrinho().reduce((acc, item) => acc + item.quantidade, 0);
+      setCartCount(total);
+    };
+    window.addEventListener('carrinhoAtualizado', atualizarBadge);
+    return () => window.removeEventListener('carrinhoAtualizado', atualizarBadge);
+  }, []);
 
+  const cep = sessionStorage.getItem('endereco_entrega_menu') || 'Digite seu CEP';
   const usuarioSalvo = sessionStorage.getItem('usuario_cadastrado');
   const usuario = usuarioSalvo ? JSON.parse(usuarioSalvo) : null;
 
@@ -114,7 +119,7 @@ export const NavbarLancheria: React.FC<NavbarProps> = ({
             </button>
             <button
               type="button"
-              title="Promoções Favoritas"
+              title="Promoções"
               className="action-btn"
               onClick={() => navigate('/promocoes')}
             >
@@ -124,7 +129,7 @@ export const NavbarLancheria: React.FC<NavbarProps> = ({
               type="button"
               title="Sua Sacola"
               className="action-btn cart-btn"
-              onClick={() => navigate('/selecionar-lanche/1')}
+              onClick={() => navigate('/carrinho')}
             >
               <ShoppingBag size={22} />
               {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
@@ -144,7 +149,7 @@ export const NavbarLancheria: React.FC<NavbarProps> = ({
             </button>
 
             <Link to="/promocoes" className="nav-pill pill-cupons">
-              <Flame size={14} style={{ marginRight: 5, verticalAlign: 'middle' }} /> 
+              <Flame size={14} style={{ marginRight: 5, verticalAlign: 'middle' }} />
               Promoções
             </Link>
 
@@ -152,12 +157,16 @@ export const NavbarLancheria: React.FC<NavbarProps> = ({
               Mais Pedidos
             </Link>
 
-            <Link to="/promocoes" className="nav-link">
-              Combos da Galera
-            </Link>
-
             <Link to="/bebidas" className="nav-link">
               Bebidas
+            </Link>
+
+            <Link to="/carrinho" className="nav-link">
+              Carrinho ({cartCount})
+            </Link>
+
+            <Link to="/autor" className="nav-link">
+              Autor
             </Link>
           </div>
 
@@ -182,6 +191,23 @@ const Cardapio = () => {
     lanche.nome.toLowerCase().includes(busca.toLowerCase())
   );
 
+  const handleAdicionarDireto = (lanche: (typeof lanches)[0]) => {
+    const usuarioSalvo = sessionStorage.getItem('usuario_cadastrado');
+    if (!usuarioSalvo) {
+      alert('Faça seu cadastro ou login para adicionar itens ao carrinho!');
+      navigate('/cadastro');
+      return;
+    }
+
+    adicionarAoCarrinho({
+      produtoId: lanche.id,
+      nome: lanche.nome,
+      imagem: lanche.imagem,
+      precoUnitario: lanche.valor,
+    });
+    alert(`${lanche.nome} adicionado ao carrinho!`);
+  };
+
   return (
     <>
       <NavbarLancheria searchTerm={busca} onSearchChange={setBusca} />
@@ -199,13 +225,22 @@ const Cardapio = () => {
                 <span className="brasa-card-price">
                   R$ {lanche.valor.toFixed(2).replace('.', ',')}
                 </span>
-                <button
-                  type="button"
-                  className="brasa-btn-primary"
-                  onClick={() => navigate(`/selecionar-lanche/${lanche.id}`)}
-                >
-                  ENCOMENDE AGORA
-                </button>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button
+                    type="button"
+                    className="brasa-btn-primary"
+                    onClick={() => handleAdicionarDireto(lanche)}
+                  >
+                    + CARRINHO
+                  </button>
+                  <button
+                    type="button"
+                    className="nav-btn-cardapio"
+                    onClick={() => navigate(`/selecionar-lanche/${lanche.id}`)}
+                  >
+                    Personalizar
+                  </button>
+                </div>
               </div>
             </div>
           </div>

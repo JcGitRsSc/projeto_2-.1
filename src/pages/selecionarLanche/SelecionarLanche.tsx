@@ -1,32 +1,36 @@
 import React, { useState } from 'react';
 import { useParams, useLocation, useNavigate } from 'react-router-dom';
 import { QrCode, CreditCard, ArrowLeft } from 'lucide-react';
-import { lanches } from '../lanche/lanches';
+import { lanches } from '../../data/lanches';
 import { NavbarLancheria } from '../cardapio/Cardapio';
 import { adicionarAoCarrinho } from '../../services/carrinhoService';
 import './SelecionarLanche.css';
-
-interface Incremento {
-  id: string;
-  nome: string;
-  preco: number;
-}
-
-const INCREMENTOS_DISPONIVEIS: Incremento[] = [
-  { id: 'bacon', nome: 'Bacon Crocante Extra', preco: 4.5 },
-  { id: 'cheddar', nome: 'Queijo Cheddar Cremoso', preco: 3.5 },
-  { id: 'hamburguer', nome: 'Hambúrguer Bovino 120g Extra', preco: 7.0 },
-  { id: 'ovo', nome: 'Ovo Caipira na Chapa', preco: 2.5 },
-  { id: 'maionese', nome: 'Maionese Verde da Casa (Pote)', preco: 2.0 },
-];
+import { INCREMENTOS_DISPONIVEIS } from '../../data/incrementosData';
 
 const SelecionarLanche: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
   const navigate = useNavigate();
+const lanche = lanches.find((item) => item.id === Number(id));
 
-  const lanche = lanches.find((item) => item.id === Number(id)) || lanches[0];
-
+  if (!lanche) {
+    return (
+      <>
+        <NavbarLancheria />
+        <div className="selecionar-container" style={{ textAlign: 'center', padding: '60px 20px' }}>
+          <h2>Lanche não encontrado</h2>
+          <button
+            type="button"
+            className="brasa-btn-primary"
+            style={{ marginTop: '16px' }}
+            onClick={() => navigate('/cardapio')}
+          >
+            VOLTAR PARA O CARDÁPIO
+          </button>
+        </div>
+      </>
+    );
+  }
   const precoBase: number =
     location.state?.precoPromocional !== undefined
       ? Number(location.state.precoPromocional)

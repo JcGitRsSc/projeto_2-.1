@@ -1,5 +1,5 @@
-import LancheCard from '../../../../components/LancheCard'
-import { lanches } from '../../../../data/lanches'
+import LancheCard from './LancheCard';
+import { lanches } from '../../data/lanches';
 import '../../../Lanches.css'
 
 export default function Lanches() {
