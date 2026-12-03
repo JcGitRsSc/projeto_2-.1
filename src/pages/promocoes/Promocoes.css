@@ -1,0 +1,153 @@
+.promocoes-page {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  font-family: 'Inter', sans-serif;
+}
+
+.promocoes-titulo-area {
+  margin-bottom: 24px;
+}
+
+.promocoes-titulo-area h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.promocoes-titulo-area h1 span {
+  color: #ff5500;
+}
+
+.promocoes-titulo-area p {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+}
+
+.promocoes-filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.promocoes-search-input {
+  width: 100%;
+  max-width: 520px;
+  padding: 12px 16px;
+  font-size: 0.92rem;
+  background-color: #1e2128;
+  border: 1px solid #2e323b;
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.promocoes-search-input:focus {
+  outline: none;
+  border-color: #ff5500;
+}
+
+.promocoes-categorias {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.categoria-btn {
+  padding: 8px 16px;
+  border: 1px solid #2e323b;
+  background-color: #1e2128;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #e4e4e7;
+  transition: all 0.2s;
+}
+
+.categoria-btn.ativo,
+.categoria-btn:hover {
+  background-color: #ff5500;
+  color: #ffffff;
+  border-color: #ff5500;
+}
+
+.promocao-alerta {
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.promocao-alerta.sucesso {
+  background-color: rgba(34, 197, 94, 0.15);
+  border: 1px solid #22c55e;
+  color: #bbf7d0;
+}
+
+.promocao-alerta.cadastro {
+  background-color: rgba(255, 85, 0, 0.15);
+  border: 1px solid #ff5500;
+  color: #fed7aa;
+}
+
+.promocao-alerta-acoes {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-ir-cadastro {
+  background-color: #ff5500;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-fechar-alerta {
+  background-color: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.promocoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.promocoes-vazio {
+  text-align: center;
+  padding: 48px 20px;
+  background-color: #1e2128;
+  border: 1px solid #2e323b;
+  border-radius: 12px;
+  color: #a1a1aa;
+}
+
+.promocoes-vazio button {
+  margin-top: 14px;
+  padding: 9px 18px;
+  background-color: #ff5500;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .promocoes-grid {
+    grid-template-columns: 1fr;
+  }
+}

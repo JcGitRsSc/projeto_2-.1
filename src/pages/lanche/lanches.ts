@@ -1,4 +1,4 @@
-import type { Lanche } from '../../../../types/lanche'
+
 export interface Lanche {
   id: number
   nome: string
