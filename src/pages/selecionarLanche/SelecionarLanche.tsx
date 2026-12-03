@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useParams, useLocation, useNavigate } from 'react-router-dom';
-import { QrCode, CreditCard, CheckCircle2, ArrowLeft } from 'lucide-react';
+import { QrCode, CreditCard, ArrowLeft } from 'lucide-react';
 import { lanches } from '../lanche/lanches';
 import { NavbarLancheria } from '../cardapio/Cardapio';
+import { adicionarAoCarrinho } from '../../services/carrinhoService';
 import './SelecionarLanche.css';
 
 interface Incremento {
@@ -26,7 +27,6 @@ const SelecionarLanche: React.FC = () => {
 
   const lanche = lanches.find((item) => item.id === Number(id)) || lanches[0];
 
-  // Se veio de uma promoção, usa o preço promocional; senão usa o valor normal
   const precoBase: number =
     location.state?.precoPromocional !== undefined
       ? Number(location.state.precoPromocional)
@@ -36,7 +36,6 @@ const SelecionarLanche: React.FC = () => {
   const [observacoes, setObservacoes] = useState('');
   const [formaPagamento, setFormaPagamento] = useState<'PIX' | 'CARTAO'>('PIX');
   const [tipoCartao, setTipoCartao] = useState<'Crédito' | 'Débito'>('Crédito');
-  const [pedidoConfirmado, setPedidoConfirmado] = useState(false);
 
   const toggleIncremento = (incId: string) => {
     setSelecionados((prev) =>
@@ -56,23 +55,25 @@ const SelecionarLanche: React.FC = () => {
 
     const usuarioSalvo = sessionStorage.getItem('usuario_cadastrado');
     if (!usuarioSalvo) {
-      alert('Você precisa estar cadastrado ou logado para finalizar seu pedido!');
+      alert('Você precisa estar cadastrado ou logado para adicionar ao carrinho!');
       navigate('/cadastro');
       return;
     }
 
-    const pedido = {
-      lanche: lanche.nome,
-      incrementos: selecionados,
-      observacoes,
-      pagamento: formaPagamento === 'PIX' ? 'PIX' : `Cartão (${tipoCartao})`,
-      total: valorTotal,
-    };
+    const nomesIncrementos = selecionados
+      .map((incId) => INCREMENTOS_DISPONIVEIS.find((i) => i.id === incId)?.nome)
+      .filter((nome): nome is string => Boolean(nome));
 
-    const pedidosAtuais = JSON.parse(sessionStorage.getItem('carrinho_pedidos') || '[]');
-    sessionStorage.setItem('carrinho_pedidos', JSON.stringify([...pedidosAtuais, pedido]));
+    adicionarAoCarrinho({
+      produtoId: lanche.id,
+      nome: lanche.nome,
+      imagem: lanche.imagem,
+      precoUnitario: valorTotal,
+      incrementos: nomesIncrementos,
+      observacoes: observacoes.trim() || undefined,
+    });
 
-    setPedidoConfirmado(true);
+    navigate('/carrinho');
   };
 
   return (
@@ -89,11 +90,10 @@ const SelecionarLanche: React.FC = () => {
         </button>
 
         <div className="selecionar-grid">
-          {/* COLUNA LATERAL ESQUERDA: INFORMAÇÕES DO LANCHE */}
           <aside className="lanche-sidebar">
             <div className="lanche-sidebar-img">
               <img src={lanche.imagem} alt={lanche.nome} />
-              {location.state?.precoPromocional && (
+              {location.state?.precoPromocional !== undefined && (
                 <span className="tag-promo-ativa">PREÇO PROMOCIONAL</span>
               )}
             </div>
@@ -119,129 +119,103 @@ const SelecionarLanche: React.FC = () => {
             </div>
           </aside>
 
-          {/* COLUNA DIREITA: INCREMENTOS, OBSERVAÇÕES E PAGAMENTO */}
           <section className="lanche-customizacao">
-            {pedidoConfirmado ? (
-              <div className="pedido-sucesso-box">
-                <CheckCircle2 size={54} color="#22c55e" />
-                <h2>Pedido Confirmado!</h2>
-                <p>
-                  Seu <strong>{lanche.nome}</strong> já foi enviado para a chapa do{' '}
-                  <strong>Brasa Burger</strong>.
-                </p>
-                <p className="detalhe-pgto">
-                  Forma de pagamento: <strong>{formaPagamento}</strong> • Total:{' '}
-                  <strong>R$ {valorTotal.toFixed(2).replace('.', ',')}</strong>
-                </p>
-                <button
-                  type="button"
-                  className="brasa-btn-primary"
-                  onClick={() => navigate('/cardapio')}
-                >
-                  VOLTAR PARA O CARDÁPIO
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleFinalizarPedido}>
-                {/* 1. Incrementos */}
-                <div className="custom-bloco">
-                  <h3>1. Turbine seu lanche (Incrementos)</h3>
-                  <p className="subtitulo-bloco">Escolha os adicionais desejados:</p>
+            <form onSubmit={handleFinalizarPedido}>
+              <div className="custom-bloco">
+                <h3>1. Turbine seu lanche (Incrementos)</h3>
+                <p className="subtitulo-bloco">Escolha os adicionais desejados:</p>
 
-                  <div className="incrementos-lista">
-                    {INCREMENTOS_DISPONIVEIS.map((inc) => {
-                      const marcado = selecionados.includes(inc.id);
-                      return (
-                        <label
-                          key={inc.id}
-                          className={`incremento-item ${marcado ? 'marcado' : ''}`}
-                        >
-                          <div className="incremento-check">
-                            <input
-                              type="checkbox"
-                              checked={marcado}
-                              onChange={() => toggleIncremento(inc.id)}
-                            />
-                            <span>{inc.nome}</span>
-                          </div>
-                          <span className="incremento-preco">
-                            + R$ {inc.preco.toFixed(2).replace('.', ',')}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 2. Observações */}
-                <div className="custom-bloco">
-                  <h3>2. Observações para a cozinha</h3>
-                  <textarea
-                    rows={3}
-                    placeholder="Ex: Tirar cebola, ponto da carne bem passado, mandar sachês extras..."
-                    value={observacoes}
-                    onChange={(e) => setObservacoes(e.target.value)}
-                    className="obs-textarea"
-                  />
-                </div>
-
-                {/* 3. Forma de Pagamento */}
-                <div className="custom-bloco">
-                  <h3>3. Forma de Pagamento</h3>
-                  <div className="pagamento-opcoes">
-                    <button
-                      type="button"
-                      className={`pgto-btn ${formaPagamento === 'PIX' ? 'ativo' : ''}`}
-                      onClick={() => setFormaPagamento('PIX')}
-                    >
-                      <QrCode size={22} />
-                      <div>
-                        <strong>PIX</strong>
-                        <span>Aprovação imediata</span>
-                      </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      className={`pgto-btn ${formaPagamento === 'CARTAO' ? 'ativo' : ''}`}
-                      onClick={() => setFormaPagamento('CARTAO')}
-                    >
-                      <CreditCard size={22} />
-                      <div>
-                        <strong>Cartão</strong>
-                        <span>Crédito ou Débito na entrega</span>
-                      </div>
-                    </button>
-                  </div>
-
-                  {formaPagamento === 'PIX' && (
-                    <div className="pgto-detalhe-box">
-                      Chave PIX (CNPJ): <strong>12.345.678/0001-99</strong> — Brasa Burger Ltda.
-                    </div>
-                  )}
-
-                  {formaPagamento === 'CARTAO' && (
-                    <div className="pgto-detalhe-box">
-                      <span>Selecione a modalidade na maquininha: </span>
-                      <select
-                        value={tipoCartao}
-                        onChange={(e) =>
-                          setTipoCartao(e.target.value as 'Crédito' | 'Débito')
-                        }
-                        className="select-cartao"
+                <div className="incrementos-lista">
+                  {INCREMENTOS_DISPONIVEIS.map((inc) => {
+                    const marcado = selecionados.includes(inc.id);
+                    return (
+                      <label
+                        key={inc.id}
+                        className={`incremento-item ${marcado ? 'marcado' : ''}`}
                       >
-                        <option value="Crédito">Cartão de Crédito</option>
-                        <option value="Débito">Cartão de Débito</option>
-                      </select>
+                        <div className="incremento-check">
+                          <input
+                            type="checkbox"
+                            checked={marcado}
+                            onChange={() => toggleIncremento(inc.id)}
+                          />
+                          <span>{inc.nome}</span>
+                        </div>
+                        <span className="incremento-preco">
+                          + R$ {inc.preco.toFixed(2).replace('.', ',')}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="custom-bloco">
+                <h3>2. Observações para a cozinha</h3>
+                <textarea
+                  rows={3}
+                  placeholder="Ex: Tirar cebola, ponto da carne bem passado, mandar sachês extras..."
+                  value={observacoes}
+                  onChange={(e) => setObservacoes(e.target.value)}
+                  className="obs-textarea"
+                />
+              </div>
+
+              <div className="custom-bloco">
+                <h3>3. Forma de Pagamento</h3>
+                <div className="pagamento-opcoes">
+                  <button
+                    type="button"
+                    className={`pgto-btn ${formaPagamento === 'PIX' ? 'ativo' : ''}`}
+                    onClick={() => setFormaPagamento('PIX')}
+                  >
+                    <QrCode size={22} />
+                    <div>
+                      <strong>PIX</strong>
+                      <span>Aprovação imediata</span>
                     </div>
-                  )}
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`pgto-btn ${formaPagamento === 'CARTAO' ? 'ativo' : ''}`}
+                    onClick={() => setFormaPagamento('CARTAO')}
+                  >
+                    <CreditCard size={22} />
+                    <div>
+                      <strong>Cartão</strong>
+                      <span>Crédito ou Débito na entrega</span>
+                    </div>
+                  </button>
                 </div>
 
-                <button type="submit" className="brasa-btn-primary btn-finalizar">
-                  CONFIRMAR PEDIDO • R$ {valorTotal.toFixed(2).replace('.', ',')}
-                </button>
-              </form>
-            )}
+                {formaPagamento === 'PIX' && (
+                  <div className="pgto-detalhe-box">
+                    Chave PIX (CNPJ): <strong>12.345.678/0001-99</strong> — Brasa Burger Ltda.
+                  </div>
+                )}
+
+                {formaPagamento === 'CARTAO' && (
+                  <div className="pgto-detalhe-box">
+                    <span>Selecione a modalidade na maquininha: </span>
+                    <select
+                      value={tipoCartao}
+                      onChange={(e) =>
+                        setTipoCartao(e.target.value as 'Crédito' | 'Débito')
+                      }
+                      className="select-cartao"
+                    >
+                      <option value="Crédito">Cartão de Crédito</option>
+                      <option value="Débito">Cartão de Débito</option>
+                    </select>
+                  </div>
+                )}
+              </div>
+
+              <button type="submit" className="brasa-btn-primary btn-finalizar">
+                ADICIONAR AO CARRINHO • R$ {valorTotal.toFixed(2).replace('.', ',')}
+              </button>
+            </form>
           </section>
         </div>
       </div>

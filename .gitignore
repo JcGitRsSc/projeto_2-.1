@@ -1,28 +1,43 @@
-# Logs
-_cacache
-_logs
+# Dependências e Build
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+_update-notifier-last-checked
+
+# Variáveis de Ambiente e Dados Sensíveis (Segurança)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.cert
+ngrok.yml
+
+# Logs e Caches
+_cacache/
+_logs/
 *.log
-*.txt
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+.eslintcache
+coverage/
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# Sistema Operacional e Editores
+.DS_Store
+Thumbs.db
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-
-

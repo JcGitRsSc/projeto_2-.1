@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { NavbarLancheria } from '../cardapio/Cardapio';
 import { bebidas, type Bebida } from '../../services/bebidasData';
-
+import { adicionarAoCarrinho } from '../../services/carrinhoService';
 
 const Bebidas: React.FC = () => {
   const [busca, setBusca] = useState('');
@@ -20,19 +20,15 @@ const Bebidas: React.FC = () => {
       return;
     }
 
-    const pedido = {
-      lanche: `${bebida.nome} (${bebida.volume})`,
-      incrementos: [],
+    adicionarAoCarrinho({
+      produtoId: bebida.id,
+      nome: `${bebida.nome} (${bebida.volume})`,
+      imagem: bebida.imagem,
+      precoUnitario: bebida.valor,
       observacoes: 'Bebida gelada',
-      pagamento: 'A definir no fechamento',
-      total: bebida.valor,
-    };
+    });
 
-    const pedidosAtuais = JSON.parse(sessionStorage.getItem('carrinho_pedidos') || '[]');
-    sessionStorage.setItem('carrinho_pedidos', JSON.stringify([...pedidosAtuais, pedido]));
-
-    alert(`${bebida.nome} (${bebida.volume}) adicionada à sua sacola!`);
-    navigate('/cardapio');
+    alert(`${bebida.nome} (${bebida.volume}) adicionada ao carrinho!`);
   };
 
   return (
@@ -58,14 +54,7 @@ const Bebidas: React.FC = () => {
                 <img src={bebida.imagem} alt={bebida.nome} />
               </div>
               <div className="brasa-card-body">
-                <span
-                  style={{
-                    color: '#ff5500',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    marginBottom: '4px',
-                  }}
-                >
+                <span style={{ color: '#ff5500', fontSize: '0.75rem', fontWeight: 700, marginBottom: '4px' }}>
                   {bebida.volume}
                 </span>
                 <h3>{bebida.nome}</h3>
@@ -79,7 +68,7 @@ const Bebidas: React.FC = () => {
                     className="brasa-btn-primary"
                     onClick={() => handlePedirBebida(bebida)}
                   >
-                    ADICIONAR AO PEDIDO
+                    + ADICIONAR AO CARRINHO
                   </button>
                 </div>
               </div>
