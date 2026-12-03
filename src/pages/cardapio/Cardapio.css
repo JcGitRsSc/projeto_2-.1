@@ -488,3 +488,119 @@ body {
 .brasa-btn-primary:hover {
   background-color: var(--primary-orange-hover);
 }
+/* Garante que nenhuma tela estoure na horizontal no celular */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ajuste responsivo para Tablets e Celulares */
+@media (max-width: 900px) {
+  .header-top {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .brand-logo {
+    order: 1;
+    font-size: 1.35rem;
+  }
+
+  .quick-actions {
+    order: 2;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .user-account {
+    order: 3;
+    font-size: 0.82rem;
+  }
+
+  .delivery-location {
+    order: 4;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 8px 12px;
+    background-color: #16181d;
+    border-radius: 8px;
+  }
+
+  .search-bar {
+    order: 5;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .search-bar input {
+    font-size: 16px; /* Evita zoom automático indesejado no iOS/iPhone ao tocar no input */
+  }
+
+  /* Barra de navegação estilo app de delivery com rolagem lateral limpa */
+  .header-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
+  .nav-links-group {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .nav-links-group::-webkit-scrollbar {
+    display: none; /* Chrome / Safari iOS */
+  }
+
+  .nav-links-group > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .custom-burger-banner {
+    justify-content: center;
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .products-display {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .brasa-card-img-box {
+    height: 190px;
+  }
+
+  .brasa-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .brasa-card-footer > div {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .brasa-btn-primary,
+  .nav-btn-cardapio {
+    min-height: 44px; /* Padrão de toque confortável para polegar no celular */
+    font-size: 0.85rem;
+    justify-content: center;
+    text-align: center;
+  }
+}

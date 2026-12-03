@@ -45,11 +45,28 @@ const Carrinho: React.FC = () => {
 
       <div className="carrinho-container">
         <div className="carrinho-header">
-          <h1>
-            <ShoppingBag size={28} color="#ff5500" /> SUA <span>SACOLA</span>
-          </h1>
-          <p>Confira os itens adicionados e finalize seu pedido.</p>
-        </div>
+  <div className="carrinho-header-topo">
+    <h1>
+      <ShoppingBag size={28} color="#ff5500" /> SUA <span>SACOLA</span>
+    </h1>
+
+    {itens.length > 0 && !pedidoFinalizado && (
+      <button
+        type="button"
+        className="btn-esvaziar-carrinho"
+        onClick={() => {
+          if (window.confirm('Deseja remover todos os itens da sacola?')) {
+            limparCarrinho();
+            setItens([]);
+          }
+        }}
+      >
+        <Trash2 size={16} /> Esvaziar carrinho
+      </button>
+    )}
+  </div>
+  <p>Confira os itens adicionados e finalize seu pedido.</p>
+</div>
 
         {pedidoFinalizado ? (
           <div className="carrinho-vazio-box">

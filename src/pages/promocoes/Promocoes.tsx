@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { PromocaoCompleta } from '../../interfaces/PromocaoProps';
 import { buscarPromocoesAtivas } from '../../services/promocaoService';
+import { adicionarAoCarrinho } from '../../services/carrinhoService';
 import { PromocaoCard } from '../../components/PromocaoCard/PromocaoCard';
 import { NavbarLancheria } from '../cardapio/Cardapio';
 import './Promocoes.css';
@@ -26,13 +27,27 @@ const Promocoes: React.FC = () => {
   } | null>(null);
 
   useEffect(() => {
+    let ativo = true;
+
     const carregarDados = async () => {
       setCarregando(true);
       const dados = await buscarPromocoesAtivas();
-      setPromocoes(dados);
-      setCarregando(false);
+
+      if (ativo) {
+        // Garante que nunca haverá dois cards com o mesmo ID ou mesmo Nome
+        const unicosPorNome = Array.from(
+          new Map(dados.map((item) => [item.nome.trim().toLowerCase(), item])).values()
+        );
+        setPromocoes(unicosPorNome);
+        setCarregando(false);
+      }
     };
+
     carregarDados();
+
+    return () => {
+      ativo = false;
+    };
   }, []);
 
   const categorias = ['Todas', 'Hambúrgueres', 'Sanduíches', 'Combos'];
@@ -50,9 +65,20 @@ const Promocoes: React.FC = () => {
 
     if (usuarioSalvo) {
       const usuario: UsuarioSessao = JSON.parse(usuarioSalvo);
+
+      // Adiciona o item promocional (ou Combo) direto ao carrinho somando o valor
+      adicionarAoCarrinho({
+        produtoId: promocao.lancheId,
+        nome: promocao.nome,
+        imagem: promocao.imagem,
+        precoUnitario: promocao.precoPromocional,
+      });
+
       setFeedbackModal({
         tipo: 'sucesso',
-        mensagem: `Olá, ${usuario.nome}! Promoção aplicada para o lanche "${promocao.nome}" por R$ ${promocao.precoPromocional.toFixed(2).replace('.', ',')}.`,
+        mensagem: `Olá, ${usuario.nome}! "${promocao.nome}" por R$ ${promocao.precoPromocional
+          .toFixed(2)
+          .replace('.', ',')} foi adicionado à sua sacola!`,
         promocaoSelecionada: promocao,
       });
     } else {
@@ -108,23 +134,32 @@ const Promocoes: React.FC = () => {
             <p>{feedbackModal.mensagem}</p>
             <div className="promocao-alerta-acoes">
               {feedbackModal.tipo === 'sucesso' && feedbackModal.promocaoSelecionada && (
-                <button
-                  type="button"
-                  className="btn-ir-cadastro"
-                  onClick={() =>
-                    navigate(
-                      `/selecionar-lanche/${feedbackModal.promocaoSelecionada!.lancheId}`,
-                      {
-                        state: {
-                          precoPromocional:
-                            feedbackModal.promocaoSelecionada!.precoPromocional,
-                        },
-                      }
-                    )
-                  }
-                >
-                  Personalizar e Pedir Agora
-                </button>
+                <>
+                  <button
+                    type="button"
+                    className="btn-ir-cadastro"
+                    onClick={() => navigate('/carrinho')}
+                  >
+                    Ir para o Carrinho
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-fechar-alerta"
+                    onClick={() =>
+                      navigate(
+                        `/selecionar-lanche/${feedbackModal.promocaoSelecionada!.lancheId}`,
+                        {
+                          state: {
+                            precoPromocional:
+                              feedbackModal.promocaoSelecionada!.precoPromocional,
+                          },
+                        }
+                      )
+                    }
+                  >
+                    Personalizar Lanche
+                  </button>
+                </>
               )}
 
               {feedbackModal.tipo === 'cadastro' && (

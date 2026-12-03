@@ -83,26 +83,28 @@ export const buscarPromocoesAtivas = async (): Promise<PromocaoCompleta[]> => {
             const hoje = new Date();
             hoje.setHours(0, 0, 0, 0);
 
-            const resultado: PromocaoCompleta[] = [];
+            const mapaUnico = new Map<number, PromocaoCompleta>();
 
             promocoesCadastradas.forEach((promo) => {
+                if (mapaUnico.has(promo.id)) return;
+
                 const dataValidade = new Date(`${promo.validade}T23:59:59`);
                 if (dataValidade < hoje) return;
 
                 const lancheEncontrado = lanches.find((item) => item.id === promo.lancheId);
                 if (!lancheEncontrado) return;
 
-                // Se tiver bebidaId, monta um Combo (Lanche + Bebida)
                 if (promo.bebidaId) {
                     const bebidaEncontrada = bebidas.find((b) => b.id === promo.bebidaId);
                     if (!bebidaEncontrada) return;
 
-                    const precoOriginalCombo = Number(lancheEncontrado.valor) + Number(bebidaEncontrada.valor);
+                    const precoOriginalCombo =
+                        Number(lancheEncontrado.valor) + Number(bebidaEncontrada.valor);
                     const descontoCombo = Math.round(
                         ((precoOriginalCombo - promo.precoPromocional) / precoOriginalCombo) * 100
                     );
 
-                    resultado.push({
+                    mapaUnico.set(promo.id, {
                         id: promo.id,
                         lancheId: lancheEncontrado.id,
                         nome: `Combo ${lancheEncontrado.nome} + ${bebidaEncontrada.nome}`,
@@ -112,18 +114,17 @@ export const buscarPromocoesAtivas = async (): Promise<PromocaoCompleta[]> => {
                         precoOriginal: precoOriginalCombo,
                         precoPromocional: promo.precoPromocional,
                         percentualDesconto: descontoCombo,
-                        validade: promo.validade
+                        validade: promo.validade,
                     });
                     return;
                 }
 
-                // Item individual em promoção
                 const precoOriginal = Number(lancheEncontrado.valor);
                 const desconto = Math.round(
                     ((precoOriginal - promo.precoPromocional) / precoOriginal) * 100
                 );
 
-                resultado.push({
+                mapaUnico.set(promo.id, {
                     id: promo.id,
                     lancheId: lancheEncontrado.id,
                     nome: lancheEncontrado.nome,
@@ -133,11 +134,11 @@ export const buscarPromocoesAtivas = async (): Promise<PromocaoCompleta[]> => {
                     precoOriginal,
                     precoPromocional: promo.precoPromocional,
                     percentualDesconto: desconto,
-                    validade: promo.validade
+                    validade: promo.validade,
                 });
             });
 
-            resolve(resultado);
-        }, 250);
+            resolve(Array.from(mapaUnico.values()));
+        }, 200);
     });
 };

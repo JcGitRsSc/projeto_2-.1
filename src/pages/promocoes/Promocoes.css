@@ -151,3 +151,37 @@
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 768px) {
+  .promocoes-container {
+    padding: 18px 16px 48px;
+  }
+
+  .promocoes-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .promocoes-filtros {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .promocoes-filtros::-webkit-scrollbar {
+    display: none;
+  }
+
+  .promocoes-filtros button {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  .promocoes-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
